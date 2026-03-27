@@ -1,50 +1,37 @@
-# Welcome to your Expo app 👋
+# FIU — React Native example
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Example mobile app built with [Expo](https://expo.dev) and [expo-router](https://docs.expo.dev/router/introduction/). It demonstrates a gamified curriculum flow (concepts, lessons, topics), progress UI, and tabs tailored as an **FIU**-styled learning demo.
 
-## Get started
+Not affiliated with Florida International University unless your deployment says otherwise—this repo is a **sample** UI and structure for teaching or portfolio use.
 
-1. Install dependencies
+## Prerequisites
 
-   ```bash
-   npm install
-   ```
+- Node.js (see `.nvmrc` if you use `nvm`)
+- npm
 
-2. Start the app
+## Configuration
 
-   ```bash
-    npx expo start
-   ```
+Auth and backend use **Clerk** and **Convex**. Create a `.env` in the project root (do not commit secrets) with at least:
 
-In the output, you'll find options to open the app in a
+- `EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY` — Clerk publishable key for the app
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+For Convex, follow the Convex dashboard / CLI setup for this project and set any additional variables your deployment expects (e.g. webhook secrets on the server).
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+## Run locally
 
 ```bash
-npm run reset-project
+npm install
+npx expo start
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+Then open in Expo Go, an emulator, or a development build as described in the [Expo docs](https://docs.expo.dev/).
 
-## Learn more
+## Scripts
 
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+| Command        | Description              |
+| -------------- | ------------------------ |
+| `npm start`    | Start Metro / Expo       |
+| `npm run ios`  | Open iOS simulator       |
+| `npm run android` | Open Android emulator |
+| `npm run web`  | Run web target           |
+| `npm run lint` | ESLint via Expo          |

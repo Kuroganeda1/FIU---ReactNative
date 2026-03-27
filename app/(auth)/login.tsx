@@ -38,8 +38,8 @@ export default function login() {
               {" "}
             </Ionicons>
           </View>
-          <Text style={styles.appName}> StudyWise</Text>
-          <Text style={styles.tagline}> Study Hard, Study Wise.</Text>
+          <Text style={styles.appName}> FIU</Text>
+          <Text style={styles.tagline}> Build money confidence daily.</Text>
 
           {/* Illustration */}
           <View style={styles.illustrationContainer}>

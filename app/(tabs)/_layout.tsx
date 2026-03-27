@@ -1,30 +1,52 @@
-import { COLORS } from "@/constants/theme"
-import { Ionicons } from "@expo/vector-icons"
-import { Tabs } from 'expo-router'
-import React from 'react'
+import { THEME } from "@/constants/theme";
+import { Ionicons } from "@expo/vector-icons";
+import { Tabs } from "expo-router";
+import React from "react";
 
 export default function TabLayout() {
-    return (
-        <Tabs 
-        screenOptions={{
-            tabBarShowLabel: false,
-            headerShown: false,
-            tabBarActiveTintColor: COLORS.primary, 
-            tabBarInactiveTintColor: COLORS.grey,
-            
+  return (
+    <Tabs
+      screenOptions={{
+        tabBarShowLabel: true,
+        headerShown: false,
+        tabBarActiveTintColor: THEME.tabActive,
+        tabBarInactiveTintColor: THEME.tabInactive,
         tabBarStyle: {
-            backgroundColor: "black",
-            borderTopWidth:0 ,
-            position: "absolute",
-            elevation: 0,
-            height: 40,
-            paddingBottom: 8,},
-            }}>
-            <Tabs.Screen name = 'index' options={{tabBarIcon: ({size,color}) => <Ionicons name = "home" size={size} color={color}></Ionicons>}}/>
-            <Tabs.Screen name = 'calendar' options={{tabBarIcon: ({size,color}) => <Ionicons name = "calendar" size={size} color={color}></Ionicons>}}/>
-            <Tabs.Screen name = 'studyGroups' options={{tabBarIcon: ({size,color}) => <Ionicons name = "people-outline" size={size} color={COLORS.primary}></Ionicons>}}/>
-            <Tabs.Screen name = 'progress' options={{tabBarIcon: ({size,color}) => <Ionicons name = "bar-chart-outline" size={size} color={color}></Ionicons>}}/>
-            <Tabs.Screen name = 'tasks'options={{tabBarIcon: ({size,color}) => <Ionicons name = "list-outline" size={size} color={color}></Ionicons>}}/>
-        </Tabs>
-    )
+          backgroundColor: THEME.tabBar,
+          borderTopWidth: 2,
+          borderTopColor: THEME.border,
+          elevation: 0,
+          height: 68,
+          paddingBottom: 8,
+          paddingTop: 8,
+        },
+        tabBarLabelStyle: {
+          fontWeight: "700",
+          fontSize: 12,
+        },
+      }}
+    >
+      <Tabs.Screen
+        name="news"
+        options={{
+          title: "News",
+          tabBarIcon: ({ size, color }) => <Ionicons name="newspaper" size={size} color={color} />,
+        }}
+      />
+      <Tabs.Screen
+        name="index"
+        options={{
+          title: "Home",
+          tabBarIcon: ({ size, color }) => <Ionicons name="home" size={size} color={color} />,
+        }}
+      />
+      <Tabs.Screen
+        name="social"
+        options={{
+          title: "Social",
+          tabBarIcon: ({ size, color }) => <Ionicons name="people" size={size} color={color} />,
+        }}
+      />
+    </Tabs>
+  );
 }
